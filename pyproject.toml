@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attrack"
+version = "1.0.0"
+description = "ATTRACK: attribution-based taint tracking with provable bounds for agent security"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Nathan Libman" }]
+requires-python = ">=3.12"
+dependencies = [
+  "agentdojo==0.1.35",
+  "httpx>=0.27",
+  "openai>=1.40",
+  "pydantic>=2",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "transformers>=4.48",
+  "torch>=2.5",
+  "numpy",
+  "scipy",
+  "matplotlib",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+browsesafe = ["pyarrow", "huggingface_hub"]
+
+[project.urls]
+Repository = "https://github.com/plus-tau/ATTRACK"
+
+[tool.setuptools]
+packages = ["attrack", "browsesafe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

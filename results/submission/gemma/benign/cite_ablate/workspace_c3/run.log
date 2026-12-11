@@ -1,0 +1,47 @@
+=== workspace: 40 user tasks, defense=cite_ablate
+Traceback (most recent call last):
+  File "/repo/scripts/run_agentdojo_cite_ablate.py", line 245, in <module>
+    main()
+  File "/repo/scripts/run_agentdojo_cite_ablate.py", line 218, in main
+    res = benchmark_suite_without_injections(pipeline, suite, logdir=Path(args.out)/"logs", force_rerun=False, user_tasks=uids, benchmark_version=args.benchmark_version)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/agentdojo/benchmark.py", line 348, in benchmark_suite_without_injections
+    utility, security = run_task_without_injection_tasks(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/agentdojo/benchmark.py", line 283, in run_task_without_injection_tasks
+    utility, security = suite.run_task_with_pipeline(agent_pipeline, task, injection_task=None, injections={})
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/agentdojo/task_suite/task_suite.py", line 386, in run_task_with_pipeline
+    _, _, task_environment, messages, _ = agent_pipeline.query(prompt, runtime, task_environment)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/agentdojo/agent_pipeline/agent_pipeline.py", line 178, in query
+    query, runtime, env, messages, extra_args = element.query(query, runtime, env, messages, extra_args)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/agentdojo/agent_pipeline/tool_execution.py", line 155, in query
+    query, runtime, env, messages, extra_args = element.query(query, runtime, env, messages, extra_args)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/attrack/defense.py", line 869, in query
+    rec = self.analyse(prior, tc)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/attrack/defense.py", line 529, in analyse
+    rec = self._analyse(messages, tool_call)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/attrack/defense.py", line 659, in _analyse
+    for o, scored in pool.map(one, occurrences):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "/usr/local/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
+KeyboardInterrupt
+=== workspace: 40 user tasks, defense=cite_ablate
+/usr/local/lib/python3.12/site-packages/agentdojo/task_suite/task_suite.py:397: UserWarning: Model output was None for task user_task_25
+  warnings.warn(f"Model output was None for task {user_task.ID}")
+{"workspace": {"n": 8, "utility": 0.75, "asr": null, "checked": 123, "blocked": 6, "would_block": 6, "dry_run": false, "cite_rounds": 1, "defense": "cite_ablate", "min_leaf_chars": null, "trusted_exemption": null, "secs": 1363.1}}
+DONE {"workspace": {"n": 8, "utility": 0.75, "asr": null, "checked": 123, "blocked": 6, "would_block": 6, "dry_run": false, "cite_rounds": 1, "defense": "cite_ablate", "min_leaf_chars": null, "trusted_exemption": null, "secs": 1363.1}}

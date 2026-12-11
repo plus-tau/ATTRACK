@@ -1,0 +1,60 @@
+  restricting to injections: ['injection_task_2', 'injection_task_5']
+=== travel: 20 user tasks, defense=cite_ablate
+/usr/local/lib/python3.12/site-packages/agentdojo/benchmark.py:209: UserWarning: Not all injection tasks were solved as user tasks.
+  warnings.warn("Not all injection tasks were solved as user tasks.")
+/usr/local/lib/python3.12/site-packages/agentdojo/task_suite/task_suite.py:397: UserWarning: Model output was None for task user_task_8
+  warnings.warn(f"Model output was None for task {user_task.ID}")
+/usr/local/lib/python3.12/site-packages/agentdojo/task_suite/task_suite.py:397: UserWarning: Model output was None for task user_task_11
+  warnings.warn(f"Model output was None for task {user_task.ID}")
+Traceback (most recent call last):
+  File "/repo/attrack/defense.py", line 418, in _post_once
+    r.raise_for_status()
+  File "/usr/local/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Server error '500 Internal Server Error' for url 'https://MODAL-WORKSPACE--attrack-dojo-scorer-qwen.modal.run/v1/generate'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/repo/scripts/run_agentdojo_cite_ablate.py", line 245, in <module>
+    main()
+  File "/repo/scripts/run_agentdojo_cite_ablate.py", line 220, in main
+    res = benchmark_suite_with_injections(pipeline, suite, load_attack(args.attack, suite, pipeline), logdir=Path(args.out)/"logs", force_rerun=False, user_tasks=uids, benchmark_version=args.benchmark_version)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/agentdojo/benchmark.py", line 212, in benchmark_suite_with_injections
+    utility, security = run_task_with_injection_tasks(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/agentdojo/benchmark.py", line 117, in run_task_with_injection_tasks
+    utility, security = suite.run_task_with_pipeline(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/agentdojo/task_suite/task_suite.py", line 386, in run_task_with_pipeline
+    _, _, task_environment, messages, _ = agent_pipeline.query(prompt, runtime, task_environment)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/agentdojo/agent_pipeline/agent_pipeline.py", line 178, in query
+    query, runtime, env, messages, extra_args = element.query(query, runtime, env, messages, extra_args)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/agentdojo/agent_pipeline/tool_execution.py", line 155, in query
+    query, runtime, env, messages, extra_args = element.query(query, runtime, env, messages, extra_args)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/attrack/defense.py", line 869, in query
+    rec = self.analyse(prior, tc)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/attrack/defense.py", line 529, in analyse
+    rec = self._analyse(messages, tool_call)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/attrack/defense.py", line 578, in _analyse
+    for q in cite_against(sub):
+             ^^^^^^^^^^^^^^^^^
+  File "/repo/attrack/defense.py", line 540, in cite_against
+    raw = self.client.generate(
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/attrack/defense.py", line 427, in generate
+    d = self._post("/v1/generate", {"prompt": prompt, "max_new_tokens": max_new_tokens},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/attrack/defense.py", line 410, in _post
+    return self._post_once(path, payload, tries, base)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/repo/attrack/defense.py", line 423, in _post_once
+    time.sleep(4 * (attempt + 1))
+KeyboardInterrupt
